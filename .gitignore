@@ -1,0 +1,11 @@
+.env
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+data/processed/*.parquet
+data/raw/
+
+.venv/
+venv/

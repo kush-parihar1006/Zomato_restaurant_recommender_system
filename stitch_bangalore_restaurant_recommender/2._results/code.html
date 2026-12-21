@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Restaurant Recommender — Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FDFBF7',
+        'on-surface': '#2F2A28',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F2A28',
+        'surface-subtle': '#F6F1EA',
+        'on-surface-subtle': '#2F2A28',
+        'muted-ink': '#6B615C',
+        'outline': '#E8E0D6',
+        'primary': '#D98C7F',
+        'on-primary': '#2F2A28',
+        'primary-hover': '#CF7D6F',
+        'blush': '#F7D6D0',
+        'on-blush': '#2F2A28',
+        'mint': '#CFE8DC',
+        'on-mint': '#2F2A28',
+        'butter': '#FBEFC3',
+        'on-butter': '#2F2A28',
+        'lavender': '#DED5F0',
+        'on-lavender': '#2F2A28',
+        'sky': '#D4E4F2',
+        'on-sky': '#2F2A28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '14px',
+        'card': '20px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[900px] mx-auto px-md sm:px-xl py-xl sm:py-2xl flex flex-col gap-lg">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-blush text-on-blush shrink-0 shadow-[0_4px_12px_-4px_rgba(47,42,40,0.08)]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <circle cx="12" cy="12" r="4.5" stroke-opacity="0.5"></circle>
+            <path d="M5 4v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4"></path>
+            <path d="M7 11v9"></path>
+          </svg>
+        </span>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Bangalore Restaurant Recommender
+        </h1>
+      </div>
+      <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+        Tell us what you feel like eating and AI picks from Bangalore&#39;s restaurants
+      </p>
+      <p class="font-body text-body-sm text-muted-ink tabular-nums" data-design-text-token="body-sm">
+        12,453 restaurants across 93 neighbourhoods
+      </p>
+    </header>
+
+    <main class="flex flex-col gap-lg">
+      <!-- Compact, collapsed-looking but still editable Search Card -->
+      <section data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-labelledby="search-card-title" class="bg-blush/45 text-on-surface rounded-card p-md sm:p-lg shadow-[0_10px_28px_-10px_rgba(47,42,40,0.06),0_2px_8px_-2px_rgba(47,42,40,0.03)] flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="search-card-title" class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+            What are you looking for?
+          </h2>
+          <span class="font-label text-label-sm text-muted-ink tabular-nums" data-design-text-token="label-sm">
+            Indiranagar · 3.5+ ★
+          </span>
+        </div>
+
+        <form class="flex flex-col gap-md" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Neighbourhood</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="anywhere" data-design-text-token="body-sm">Anywhere in Bangalore</option>
+                <option value="indiranagar" selected data-design-text-token="body-sm">Indiranagar</option>
+                <option value="koramangala" data-design-text-token="body-sm">Koramangala</option>
+                <option value="basavanagudi" data-design-text-token="body-sm">Basavanagudi</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Cuisine</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" selected data-design-text-token="body-sm">Any cuisine</option>
+                <option value="south-indian" data-design-text-token="body-sm">South Indian</option>
+                <option value="cafe" data-design-text-token="body-sm">Cafe &amp; Bakery</option>
+                <option value="continental" data-design-text-token="body-sm">Continental</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Budget</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" selected data-design-text-token="body-sm">Any budget</option>
+                <option value="low" data-design-text-token="body-sm">Low, up to ₹300 for two</option>
+                <option value="medium" data-design-text-token="body-sm">Medium, ₹300–₹500</option>
+                <option value="high" data-design-text-token="body-sm">High, over ₹500</option>
+              </select>
+            </label>
+
+            <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Minimum rating</span>
+                <span id="rating-value-results" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">3.5 ★</span>
+              </div>
+              <div class="bg-surface-card rounded-control px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] flex items-center gap-xs h-10">
+                <input type="range" min="0" max="5" value="3.5" step="0.5" class="w-full accent-primary cursor-pointer" oninput="document.getElementById(&#39;rating-value-results&#39;).textContent = parseFloat(this.value).toFixed(1) + &#39; ★&#39;">
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Extras">
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Family-friendly</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Quick service</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Fine dining</span>
+              </button>
+              <button data-component-id="chip-filter-selected-butter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="px-sm py-xs rounded-pill bg-butter text-on-butter font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.06)]">
+                <span data-design-text-token="label-sm">Cafe</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Party</span>
+              </button>
+              <button data-component-id="chip-filter-selected-mint" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="px-sm py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.06)]">
+                <span data-design-text-token="label-sm">Highly rated</span>
+              </button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg px-lg py-sm rounded-control shadow-[0_4px_12px_-4px_rgba(217,140,127,0.45)] transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find restaurants</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Thin divider -->
+      <hr class="border-0 border-t border-outline">
+
+      <!-- Results Header -->
+      <section class="flex flex-col gap-xs">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          5 recommendations
+        </h2>
+        <p class="font-body text-body-lg text-muted-ink text-pretty" data-design-text-token="body-lg">
+          Five Indiranagar favourites that pair unhurried cafe mornings, lively evening tables, and standout local kitchens.
+        </p>
+      </section>
+
+      <!-- Restaurant Cards (1-5) -->
+      <section class="flex flex-col gap-lg" aria-label="Recommended restaurants">
+
+        <!-- Card 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              1. Third Wave Coffee Roasters
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              Cafe, Continental · Indiranagar
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.6 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(1,940 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹800 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">High budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Sunlit corner tables on 12th Main with single-origin Chikmagalur pour-overs, crisp sourdough toasts, and a calm morning hum that works equally well for solo reading or catching up with a friend.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-butter" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-butter text-on-butter font-label text-label-sm">
+              <span data-design-text-token="label-sm">Cafe</span>
+            </span>
+            <span data-component-id="chip-tag-sky" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-sky text-on-sky font-label text-label-sm">
+              <span data-design-text-token="label-sm">Quick service</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                984, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              2. Toit Brewpub
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              Continental, Finger Food · Indiranagar
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.7 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(14,210 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹1,500 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">High budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            A brick-walled Indiranagar staple with house-brewed wheat beers, wood-fired thin-crust pizzas, and warm timber booths that stay lively well into the evening.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-lavender" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-lavender text-on-lavender font-label text-label-sm">
+              <span data-design-text-token="label-sm">Party</span>
+            </span>
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                298, 100 Feet Road, Near Metro Station, Indiranagar, Bengaluru 560038
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              3. Burma Burma
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              Burmese, Pan-Asian · Indiranagar
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.6 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(3,120 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹1,600 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">High budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Thoughtfully plated vegetarian Burmese dishes—fermented tea-leaf salads, rich oh no khowsuey, and house-steeped bubble teas—served in a softly lit dining room.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-blush" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-blush text-on-blush font-label text-label-sm">
+              <span data-design-text-token="label-sm">Fine dining</span>
+            </span>
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                607, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              4. Rameshwaram Cafe
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              South Indian · Indiranagar
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.4 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(8,490 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹250 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">Low budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Fast-moving counter service turning out crisp ghee podi idlis, open butter masala dosas, and steaming brass-tumbler filter coffee from early morning until late night.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-sky" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-sky text-on-sky font-label text-label-sm">
+              <span data-design-text-token="label-sm">Quick service</span>
+            </span>
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                2984, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560008
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 5: Not yet rated / Cost not available variant -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              5. Paper &amp; Pie Courtyard
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              Cafe, Bakery · Indiranagar
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-muted-ink">
+              <span data-design-text-token="body-sm">Not yet rated</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">Cost not available</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            A newly opened neighbourhood bakehouse tucked behind 100 Feet Road, pairing flaky cardamom buns and seasonal galettes with quiet garden seating.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-butter" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-butter text-on-butter font-label text-label-sm">
+              <span data-design-text-token="label-sm">Cafe</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                742, 100 Feet Road, Indira Nagar 1st Stage, Bengaluru 560038
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Buffet</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

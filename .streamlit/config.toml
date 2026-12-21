@@ -1,0 +1,41 @@
+# Palette and shape from the Google Stitch design in
+# stitch_bangalore_restaurant_recommender/. Everything expressible as a theme
+# option lives here rather than in injected CSS, so Streamlit's own widgets --
+# selects, slider, buttons, alerts -- are themed at the source instead of being
+# overridden after the fact.
+
+[theme]
+base = "light"
+
+primaryColor = "#D98C7F"              # dusty rose, primary actions only
+backgroundColor = "#FDFBF7"           # warm off-white page
+secondaryBackgroundColor = "#F6F1EA"  # subtle surface (chips, inputs)
+textColor = "#2F2A28"                 # deep warm charcoal
+borderColor = "#E8E0D6"
+linkColor = "#CF7D6F"
+
+# Fraunces for display/headings, DM Sans for everything else. The families are
+# loaded by the @import in theme.py; naming them here is what makes Streamlit's
+# own chrome (widget labels, slider values) use them too.
+headingFont = "Fraunces, Georgia, serif"
+font = "DM Sans, Inter, sans-serif"
+baseFontSize = 15
+
+baseRadius = "20px"
+buttonRadius = "14px"
+showWidgetBorder = false
+
+# Semantic colours drive st.info / st.warning / st.error. Mapping them to the
+# pastel family is what lets the relaxation notice (sky) and the fallback badge
+# (butter) match the design while staying real Streamlit alerts -- accessible,
+# and not hand-built HTML that only looks like one.
+blueBackgroundColor = "#D4E4F2"
+blueTextColor = "#2F2A28"
+yellowBackgroundColor = "#FBEFC3"
+yellowTextColor = "#2F2A28"
+orangeBackgroundColor = "#FBEFC3"
+orangeTextColor = "#2F2A28"
+redBackgroundColor = "#F7D6D0"
+redTextColor = "#7A3B31"
+grayBackgroundColor = "#F6F1EA"
+grayTextColor = "#6B615C"

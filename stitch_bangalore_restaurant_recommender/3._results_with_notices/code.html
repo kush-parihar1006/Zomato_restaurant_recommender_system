@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Restaurant Recommender — Results with Notices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FDFBF7',
+        'on-surface': '#2F2A28',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F2A28',
+        'surface-subtle': '#F6F1EA',
+        'on-surface-subtle': '#2F2A28',
+        'muted-ink': '#6B615C',
+        'outline': '#E8E0D6',
+        'primary': '#D98C7F',
+        'on-primary': '#2F2A28',
+        'primary-hover': '#CF7D6F',
+        'blush': '#F7D6D0',
+        'on-blush': '#2F2A28',
+        'mint': '#CFE8DC',
+        'on-mint': '#2F2A28',
+        'butter': '#FBEFC3',
+        'on-butter': '#2F2A28',
+        'lavender': '#DED5F0',
+        'on-lavender': '#2F2A28',
+        'sky': '#D4E4F2',
+        'on-sky': '#2F2A28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '14px',
+        'card': '20px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[900px] mx-auto px-md sm:px-xl py-xl sm:py-2xl flex flex-col gap-lg">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-blush text-on-blush shrink-0 shadow-[0_4px_12px_-4px_rgba(47,42,40,0.08)]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <circle cx="12" cy="12" r="4.5" stroke-opacity="0.5"></circle>
+            <path d="M5 4v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4"></path>
+            <path d="M7 11v9"></path>
+          </svg>
+        </span>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Bangalore Restaurant Recommender
+        </h1>
+      </div>
+      <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+        Tell us what you feel like eating and AI picks from Bangalore&#39;s restaurants
+      </p>
+      <p class="font-body text-body-sm text-muted-ink tabular-nums" data-design-text-token="body-sm">
+        12,453 restaurants across 93 neighbourhoods
+      </p>
+    </header>
+
+    <main class="flex flex-col gap-lg">
+      <!-- Compact, collapsed-looking but still editable Search Card -->
+      <section data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-labelledby="search-card-title" class="bg-blush/45 text-on-surface rounded-card p-md sm:p-lg shadow-[0_10px_28px_-10px_rgba(47,42,40,0.06),0_2px_8px_-2px_rgba(47,42,40,0.03)] flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="search-card-title" class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+            What are you looking for?
+          </h2>
+          <span class="font-label text-label-sm text-muted-ink tabular-nums" data-design-text-token="label-sm">
+            Sadashivanagar · Low · 4.0+ ★
+          </span>
+        </div>
+
+        <form class="flex flex-col gap-md" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Neighbourhood</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="anywhere" data-design-text-token="body-sm">Anywhere in Bangalore</option>
+                <option value="sadashivanagar" selected data-design-text-token="body-sm">Sadashivanagar</option>
+                <option value="malleswaram" data-design-text-token="body-sm">Malleswaram</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Cuisine</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" data-design-text-token="body-sm">Any cuisine</option>
+                <option value="south-indian" selected data-design-text-token="body-sm">South Indian</option>
+                <option value="mangalorean" data-design-text-token="body-sm">Mangalorean</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Budget</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" data-design-text-token="body-sm">Any budget</option>
+                <option value="low" selected data-design-text-token="body-sm">Low, up to ₹300 for two</option>
+                <option value="medium" data-design-text-token="body-sm">Medium, ₹300–₹500</option>
+                <option value="high" data-design-text-token="body-sm">High, over ₹500</option>
+              </select>
+            </label>
+
+            <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Minimum rating</span>
+                <span id="rating-value-notices" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">4.0 ★</span>
+              </div>
+              <div class="bg-surface-card rounded-control px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] flex items-center gap-xs h-10">
+                <input type="range" min="0" max="5" value="4.0" step="0.5" class="w-full accent-primary cursor-pointer" oninput="document.getElementById(&#39;rating-value-notices&#39;).textContent = parseFloat(this.value).toFixed(1) + &#39; ★&#39;">
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Extras">
+              <button data-component-id="chip-filter-selected-mint" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="px-sm py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.06)]">
+                <span data-design-text-token="label-sm">Family-friendly</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Quick service</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Fine dining</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Cafe</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Party</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Highly rated</span>
+              </button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg px-lg py-sm rounded-control shadow-[0_4px_12px_-4px_rgba(217,140,127,0.45)] transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find restaurants</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Thin divider -->
+      <hr class="border-0 border-t border-outline">
+
+      <!-- Two Stacked Honest Disclosure Banners -->
+      <section class="flex flex-col gap-md" aria-label="Search notices">
+        <!-- Sky-blue info banner -->
+        <div role="region" aria-label="Relaxed preferences notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="bg-sky text-on-sky rounded-card p-lg shadow-[0_8px_24px_-8px_rgba(47,42,40,0.05)] flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-on-sky shrink-0" aria-hidden="true">info</span>
+            <h3 class="font-label text-label-lg text-on-sky text-balance" data-design-text-token="label-lg">
+              We couldn&#39;t match everything you asked for, so we:
+            </h3>
+          </div>
+          <ul class="list-disc pl-xl font-body text-body-md text-on-sky flex flex-col gap-xs" data-design-text-token="body-md">
+            <li>Expanded Neighbourhood from Sadashivanagar to include neighbouring Malleswaram</li>
+            <li>Included Medium budget (₹300–₹500) options alongside Low budget picks</li>
+          </ul>
+        </div>
+
+        <!-- Butter/amber dataset-ranked banner -->
+        <div role="region" aria-label="Dataset ranking notice" data-component-id="banner-butter" data-component-type="banner" data-component-variant="neutral" class="bg-butter text-on-butter rounded-card p-lg shadow-[0_8px_24px_-8px_rgba(47,42,40,0.05)] flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-on-butter shrink-0" aria-hidden="true">auto_stories</span>
+            <h3 class="font-label text-label-lg text-on-butter text-balance" data-design-text-token="label-lg">
+              Ranked from the dataset, not written by AI
+            </h3>
+          </div>
+          <p class="font-body text-body-md text-on-butter text-pretty pl-xl" data-design-text-token="body-md">
+            Our AI summary service is temporarily resting, so these restaurants are ordered directly by rating and filter fit from Bangalore&#39;s directory.
+          </p>
+        </div>
+      </section>
+
+      <!-- Results Header -->
+      <section class="flex flex-col gap-xs">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          3 recommendations
+        </h2>
+        <p class="font-body text-body-lg text-muted-ink text-pretty" data-design-text-token="body-lg">
+          Top-rated South Indian and family-friendly kitchens in Sadashivanagar and Malleswaram matching your adjusted filters.
+        </p>
+      </section>
+
+      <!-- Restaurant Cards (3 cards, no empty placeholder slots) -->
+      <section class="flex flex-col gap-lg" aria-label="Recommended restaurants">
+        <!-- Card 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              1. Central Tiffin Room (CTR)
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              South Indian · Malleswaram
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.7 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(9,820 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹250 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">Low budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Dataset match: 4.7 ★ across 9,820 reviews in Malleswaram, serving heritage benne masala dosa and filter coffee within your ₹300 budget.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+            <span data-component-id="chip-tag-sky" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-sky text-on-sky font-label text-label-sm">
+              <span data-design-text-token="label-sm">Quick service</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                7th Cross, Margosa Road, Malleswaram, Bengaluru 560003
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              2. Veena Stores
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              South Indian · Malleswaram
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.6 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(6,410 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹200 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">Low budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Dataset match: 4.6 ★ across 6,410 reviews in Malleswaram, known for steamed idli-vada, khara bath, and brisk takeaway service.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-sky" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-sky text-on-sky font-label text-label-sm">
+              <span data-design-text-token="label-sm">Quick service</span>
+            </span>
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                183, 15th Cross, Margosa Road, Malleswaram, Bengaluru 560003
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-card p-lg shadow-[0_12px_32px_-8px_rgba(47,42,40,0.06),0_2px_10px_-2px_rgba(47,42,40,0.04)] flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">
+              3. Halli Mane
+            </h3>
+            <p class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">
+              South Indian · Malleswaram
+            </p>
+            <div class="flex flex-wrap items-center gap-x-md gap-y-xs pt-xs font-body text-body-sm text-on-surface-card tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.3 ★ <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">(2,150 votes)</span></span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span data-design-text-token="body-sm">₹400 for two</span>
+              <span class="text-muted-ink" aria-hidden="true">·</span>
+              <span class="text-muted-ink" data-design-text-token="body-sm">Medium budget</span>
+            </div>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface-card text-pretty" data-design-text-token="body-lg">
+            Dataset match: 4.3 ★ across 2,150 reviews in Malleswaram, offering traditional Karnataka thalis and family-style sit-down dining.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <span data-component-id="chip-tag-mint" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center px-md py-xs rounded-pill bg-mint text-on-mint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Family-friendly</span>
+            </span>
+          </div>
+
+          <details class="pt-sm border-t border-outline/70 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-muted-ink hover:text-on-surface transition-colors">
+              <span data-design-text-token="label-md">Address and service options</span>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-sm">
+              <p class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">
+                2103, 3rd Cross, Sampige Road, Malleswaram, Bengaluru 560003
+              </p>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Dine-out</span>
+                <span class="px-sm py-xs rounded-pill bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Buffet</span>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

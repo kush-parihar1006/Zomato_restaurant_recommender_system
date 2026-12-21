@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Restaurant Recommender — No Matches</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FDFBF7',
+        'on-surface': '#2F2A28',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2F2A28',
+        'surface-subtle': '#F6F1EA',
+        'on-surface-subtle': '#2F2A28',
+        'muted-ink': '#6B615C',
+        'outline': '#E8E0D6',
+        'primary': '#D98C7F',
+        'on-primary': '#2F2A28',
+        'primary-hover': '#CF7D6F',
+        'blush': '#F7D6D0',
+        'on-blush': '#2F2A28',
+        'mint': '#CFE8DC',
+        'on-mint': '#2F2A28',
+        'butter': '#FBEFC3',
+        'on-butter': '#2F2A28',
+        'lavender': '#DED5F0',
+        'on-lavender': '#2F2A28',
+        'sky': '#D4E4F2',
+        'on-sky': '#2F2A28',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '14px',
+        'card': '20px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[900px] mx-auto px-md sm:px-xl py-xl sm:py-2xl flex flex-col gap-lg">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-sm">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-blush text-on-blush shrink-0 shadow-[0_4px_12px_-4px_rgba(47,42,40,0.08)]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <circle cx="12" cy="12" r="4.5" stroke-opacity="0.5"></circle>
+            <path d="M5 4v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4"></path>
+            <path d="M7 11v9"></path>
+          </svg>
+        </span>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Bangalore Restaurant Recommender
+        </h1>
+      </div>
+      <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+        Tell us what you feel like eating and AI picks from Bangalore&#39;s restaurants
+      </p>
+      <p class="font-body text-body-sm text-muted-ink tabular-nums" data-design-text-token="body-sm">
+        12,453 restaurants across 93 neighbourhoods
+      </p>
+    </header>
+
+    <main class="flex flex-col gap-lg">
+      <!-- Search Card at top -->
+      <section data-component-id="card-filled" data-component-type="card" data-component-variant="filled" aria-labelledby="search-card-title" class="bg-blush/45 text-on-surface rounded-card p-md sm:p-lg shadow-[0_10px_28px_-10px_rgba(47,42,40,0.06),0_2px_8px_-2px_rgba(47,42,40,0.03)] flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="search-card-title" class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+            What are you looking for?
+          </h2>
+          <span class="font-label text-label-sm text-muted-ink tabular-nums" data-design-text-token="label-sm">
+            Sadashivanagar · Mangalorean · 4.5+ ★
+          </span>
+        </div>
+
+        <form class="flex flex-col gap-md" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Neighbourhood</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="anywhere" data-design-text-token="body-sm">Anywhere in Bangalore</option>
+                <option value="sadashivanagar" selected data-design-text-token="body-sm">Sadashivanagar</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Cuisine</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" data-design-text-token="body-sm">Any cuisine</option>
+                <option value="mangalorean" selected data-design-text-token="body-sm">Mangalorean</option>
+              </select>
+            </label>
+
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Budget</span>
+              <select class="w-full bg-surface-card text-on-surface-card font-body text-body-sm rounded-control border-0 px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] focus:ring-2 focus:ring-primary">
+                <option value="any" data-design-text-token="body-sm">Any budget</option>
+                <option value="low" selected data-design-text-token="body-sm">Low, up to ₹300 for two</option>
+                <option value="medium" data-design-text-token="body-sm">Medium, ₹300–₹500</option>
+                <option value="high" data-design-text-token="body-sm">High, over ₹500</option>
+              </select>
+            </label>
+
+            <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-muted-ink" data-design-text-token="label-sm">Minimum rating</span>
+                <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">4.5 ★</span>
+              </div>
+              <div class="bg-surface-card rounded-control px-sm py-sm shadow-[0_1px_4px_rgba(47,42,40,0.05)] flex items-center gap-xs h-10">
+                <input type="range" min="0" max="5" value="4.5" step="0.5" class="w-full accent-primary cursor-pointer">
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Extras">
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Family-friendly</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Quick service</span>
+              </button>
+              <button data-component-id="chip-filter-selected-blush" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="px-sm py-xs rounded-pill bg-blush text-on-blush font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.06)]">
+                <span data-design-text-token="label-sm">Fine dining</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Cafe</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Party</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-pill bg-surface-card text-on-surface-card font-label text-label-sm shadow-[0_1px_3px_rgba(47,42,40,0.05)]">
+                <span data-design-text-token="label-sm">Highly rated</span>
+              </button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg px-lg py-sm rounded-control shadow-[0_4px_12px_-4px_rgba(217,140,127,0.45)] transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find restaurants</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Thin divider -->
+      <hr class="border-0 border-t border-outline">
+
+      <!-- Gentle Illustrated Empty State -->
+      <section class="bg-surface-card rounded-card p-xl shadow-[0_12px_32px_-8px_rgba(47,42,40,0.05)] flex flex-col items-center text-center gap-md">
+        <img src="images/image_1.png" alt="Empty ceramic soup bowl and folded pastel napkin illustration" class="w-48 h-36 object-contain rounded-card mix-blend-multiply">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          No matches
+        </h2>
+        <p class="font-body text-body-lg text-muted-ink text-pretty max-w-lg" data-design-text-token="body-lg">
+          Your <strong class="font-label text-on-surface">Low, up to ₹300 for two</strong> budget filter is blocking results when paired with Mangalorean fine dining in Sadashivanagar. Try raising Budget to Medium (₹300–₹500) or Any budget.
+        </p>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="mt-xs inline-flex items-center justify-center gap-sm bg-surface-subtle hover:bg-blush/50 text-on-surface font-label text-label-lg px-lg py-md rounded-control transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset filters</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
