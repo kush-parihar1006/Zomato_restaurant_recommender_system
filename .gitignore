@@ -4,7 +4,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-data/processed/*.parquet
+# data/processed/*.parquet is deliberately NOT ignored: a Vercel build is a
+# fresh clone, and ingesting there would mean downloading 574 MB at build time.
+# The artifact is 641 KB, so it ships with the code (deployment-plan.md Phase 1).
 data/raw/
 
 .venv/

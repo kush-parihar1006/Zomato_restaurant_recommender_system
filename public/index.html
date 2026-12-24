@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangalore Restaurant Recommender</title>
+<meta name="description" content="AI-picked restaurant recommendations across Bangalore, explained.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>&#127869;</text></svg>">
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <div class="app-header">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F2A28"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="12" cy="12" r="4.5" stroke-opacity="0.5"></circle>
+          <path d="M5 4v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4"></path>
+          <path d="M7 11v9"></path>
+        </svg>
+      </span>
+      <h1>Bangalore Restaurant Recommender</h1>
+    </div>
+    <p class="app-lede">Tell us what you feel like eating and AI picks from Bangalore's
+      restaurants, explaining every choice.</p>
+    <p class="app-stats" id="stats">Loading the dataset&hellip;</p>
+  </header>
+
+  <main>
+    <form class="search-card" id="search">
+      <h2>What are you looking for?</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Neighbourhood</span>
+          <select id="neighbourhood"><option value="">Anywhere in Bangalore</option></select>
+        </label>
+        <label class="field">
+          <span>Cuisine</span>
+          <select id="cuisine"><option value="">Any cuisine</option></select>
+        </label>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>Budget</span>
+          <select id="budget"></select>
+        </label>
+        <label class="field">
+          <span>Minimum rating</span>
+          <input type="range" id="rating" min="0" max="5" step="0.5" value="0"
+                 aria-describedby="rating-value">
+          <span class="slider-value" id="rating-value">Any rating &mdash; includes places too new to be rated</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <span id="extras-label">Extras</span>
+        <div class="chips" id="extras" role="group" aria-labelledby="extras-label"></div>
+      </div>
+
+      <button type="submit" id="submit">Find restaurants</button>
+    </form>
+
+    <hr>
+
+    <!-- One of these regions is visible at a time. -->
+    <div id="results" aria-live="polite" aria-busy="false">
+
+      <section class="state-card" id="state-welcome">
+        <div class="glyph" aria-hidden="true">&#127869;</div>
+        <h2>Ready when you are</h2>
+        <p>Set your preferences above and hit <strong>Find restaurants</strong>. Leave
+           everything as it is to see Bangalore's best-reviewed places.</p>
+      </section>
+
+      <section id="state-loading" hidden>
+        <p class="visually-hidden">Shortlisting restaurants and asking the model to rank them.</p>
+        <div class="skeleton"><div class="line title"></div><div class="line short"></div><div class="line long"></div><div class="line long"></div></div>
+        <div class="skeleton"><div class="line title"></div><div class="line short"></div><div class="line long"></div><div class="line long"></div></div>
+        <div class="skeleton"><div class="line title"></div><div class="line short"></div><div class="line long"></div><div class="line long"></div></div>
+      </section>
+
+      <section id="state-results" hidden>
+        <div id="notices"></div>
+        <h2 id="results-count"></h2>
+        <p class="results-summary" id="results-summary"></p>
+        <div id="cards"></div>
+      </section>
+
+      <section class="state-card" id="state-empty" hidden>
+        <div class="glyph" aria-hidden="true">&#127811;</div>
+        <h2>No matches</h2>
+        <p id="empty-message"></p>
+      </section>
+
+      <section class="state-card" id="state-scope" hidden>
+        <div class="glyph" aria-hidden="true">&#128506;&#65039;</div>
+        <h2>Bangalore only</h2>
+        <p id="scope-message"></p>
+      </section>
+
+      <section class="banner banner--error" id="state-error" hidden>
+        <strong>Something went wrong</strong>
+        <span id="error-message"></span>
+      </section>
+
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

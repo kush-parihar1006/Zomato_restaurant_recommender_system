@@ -26,19 +26,26 @@ cd restaurant_recommender
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 cp .env.example .env             # then put your key in GROQ_API_KEY
 
-python scripts/ingest.py         # one-time: builds data/processed/restaurants.parquet
 streamlit run src/ui/app.py
 ```
 
 The app opens at `http://localhost:8501`.
 
-**Ingestion downloads a 574 MB CSV and takes a few minutes.** It runs once, offline, and
-produces a 641 KB Parquet file that the app reads from then on — the serving path never
-touches the original. You only need to re-run it if you delete that file.
+`requirements-dev.txt` installs the Streamlit app, the test suite and the ingestion
+tooling; `requirements.txt` is the slimmer set the deployed API needs.
+
+**The dataset artifact ships with the repo** — `data/processed/restaurants.parquet`, 641 KB
+— so there is no build step before the first run. Rebuild it only if you want to re-ingest:
+
+```bash
+python scripts/ingest.py         # downloads 574 MB, takes a few minutes, runs offline
+```
+
+That 574 MB source is touched once, by that script, and never by the serving path.
 
 **No API key?** The app still runs. You get dataset-ranked results behind a banner saying
 they weren't written by AI, which is also the exact behaviour when Groq is rate-limiting
@@ -115,8 +122,13 @@ src/
   data/                offline ingestion: HF loader, cleaning, Parquet writer
   engine/              filtering, prompt, llm, parsing, ranking, pipeline
   ui/                  Streamlit app, pure view helpers, design tokens
+api/
+  index.py             FastAPI wrapper over the engine, for serverless deploys
+public/
+  index.html           static frontend for the API (pastel design, no build step)
+  app.js, styles.css
 scripts/
-  ingest.py            builds the Parquet artifact (run once)
+  ingest.py            rebuilds the Parquet artifact (optional; it ships committed)
   smoke.py             end-to-end pipeline check from the command line
 tests/                 271 tests, no network or API key needed
 documents/             problem statement, architecture, plan, edge cases
@@ -156,7 +168,7 @@ as token exhaustion instead of letting it look like an outage.
 ## Tests
 
 ```bash
-pytest          # 271 tests
+pytest          # 283 tests
 ```
 
 No network and no API key — the LLM client is injected in tests, and filtering, prompt
@@ -177,10 +189,33 @@ Written before the code and kept in step with it:
   build order with exit criteria
 - [`documents/edge-cases.md`](documents/edge-cases.md) — the catalog each phase is tested
   against
+- [`documents/deployment-plan.md`](documents/deployment-plan.md) — how this is deployed,
+  and why the Streamlit app cannot be the deployed artifact
 
 The frontend follows a Google Stitch design, exported under
 [`stitch_bangalore_restaurant_recommender/`](stitch_bangalore_restaurant_recommender/);
 its palette and shape live in `.streamlit/config.toml` and `src/ui/theme.py`.
+
+---
+
+## Deploying
+
+Streamlit needs a persistent process, so the two paths differ:
+
+| Target | What runs |
+|---|---|
+| **Streamlit Community Cloud / Render / any container host** | `streamlit run src/ui/app.py`, unchanged |
+| **Vercel / serverless** | `api/index.py` (the engine behind a JSON API) plus the static frontend in `public/` |
+
+For the serverless path, set `GROQ_API_KEY` in the platform's environment and run it
+locally first with:
+
+```bash
+uvicorn api.index:app --reload     # frontend and API on one origin, port 8000
+```
+
+[`documents/deployment-plan.md`](documents/deployment-plan.md) covers the phases, the
+measured latency and bundle budgets, and the guardrails a public URL needs.
 
 ---
 

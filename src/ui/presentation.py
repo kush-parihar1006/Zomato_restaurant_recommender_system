@@ -60,6 +60,20 @@ _INLINE_SYNTAX = frozenset("\\`*_[]~$")
 _LEADING_SYNTAX = ("#", "-", "+", ">")
 
 
+def plain_text(markdown: str) -> str:
+    """Strip emphasis from copy written for a markdown renderer.
+
+    The same strings serve two consumers now: Streamlit renders markdown, the
+    JSON API does not, and a client showing `**Bangalore only**` with literal
+    asterisks is worse than one showing plain prose. Converting at the boundary
+    keeps one copy of the wording rather than two that drift.
+    """
+    out = str(markdown)
+    for marker in ("**", "*", "`"):
+        out = out.replace(marker, "")
+    return out.replace("\\", "")
+
+
 def escape_markdown(text: str) -> str:
     """Neutralize markdown control characters in model- or dataset-written text.
 

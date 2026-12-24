@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# The Streamlit app, the one-time ingestion, the test suite and a local API
+# server -- none of which are installed into the Vercel function.
+datasets>=2.19.0
+pytest>=7.0.0
+streamlit>=1.32.0
+uvicorn>=0.30.0

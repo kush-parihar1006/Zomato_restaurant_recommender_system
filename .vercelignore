@@ -1,0 +1,10 @@
+# Keep the function bundle to the serving path only.
+documents/
+stitch_bangalore_restaurant_recommender/
+tests/
+scripts/ingest.py
+.streamlit/
+requirements-dev.txt
+.pytest_cache/
+__pycache__/
+*.pyc
