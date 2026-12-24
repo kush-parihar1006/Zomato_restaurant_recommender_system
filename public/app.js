@@ -56,6 +56,50 @@ function tagPill(tag, className = "rec-tag") {
   return pill;
 }
 
+/* ---- theme -------------------------------------------------------------- *
+ * The stylesheet holds both palettes. This only decides which one applies and
+ * remembers the choice; the head of the page applies a saved one before the
+ * first paint. With nothing saved there is no data-theme attribute at all, so
+ * the page follows the operating system until the toggle is used. */
+
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function activeTheme() {
+  return document.documentElement.getAttribute("data-theme")
+    || (darkQuery.matches ? "dark" : "light");
+}
+
+/* The label names the mode you are in, and aria-pressed carries the state for
+   a screen reader; the title says what pressing it does. */
+function syncToggle() {
+  const dark = activeTheme() === "dark";
+  $("theme-toggle").setAttribute("aria-pressed", String(dark));
+  $("theme-toggle-label").textContent = dark ? "Dark" : "Light";
+  $("theme-toggle").title = dark
+    ? "Switch to the light background"
+    : "Switch to the black background";
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  syncToggle();
+}
+
+$("theme-toggle").addEventListener("click", () => {
+  const next = activeTheme() === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
+  applyTheme(next);
+});
+
+// Follow the system only while the reader has not chosen for themselves.
+darkQuery.addEventListener("change", () => {
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (err) { /* storage blocked */ }
+  if (!saved) syncToggle();
+});
+
+syncToggle();
+
 /* ---- form --------------------------------------------------------------- */
 
 async function loadOptions() {
