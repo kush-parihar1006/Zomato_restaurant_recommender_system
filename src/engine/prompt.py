@@ -21,9 +21,18 @@ log = logging.getLogger(__name__)
 # `service_types` are deliberately absent: they inform display only and are
 # re-joined after parsing in Phase 4. Every field dropped here is tokens saved
 # on every request, and the cap on prompt size is the main cost lever (§10).
+#
+# `location` is the exception to that rule and is worth its ~20 characters a
+# row. Without it a request naming a neighbourhood put the model in an
+# impossible position: asked to report whether the location constraint held,
+# but shown no candidate location to check it against. It filled the gap by
+# guessing -- a shortlist entirely inside Indiranagar was summarised as "their
+# exact neighborhoods aren't provided, so the location filter was relaxed",
+# contradicting both the data and the relaxation list the UI renders beside it.
 CANDIDATE_FIELDS = (
     "id",
     "name",
+    "location",
     "cuisines",
     "rating",
     "votes",
@@ -48,8 +57,16 @@ Rules:
   restaurant matching the requested cuisine and budget beats an unrelated 4.8.
 - Treat `votes` as confidence: a 4.9 with 12 votes is weaker evidence than a 4.4
   with 3,000.
-- If constraints were relaxed to produce these candidates, say so plainly in the
-  summary rather than implying a perfect match.
+- Whether constraints were relaxed is stated explicitly above the candidate
+  list. Report it as given: if relaxations were applied, say so plainly rather
+  than implying a perfect match; if none were, do not suggest otherwise.
+- Describe only what the candidate fields actually show. Never infer how the
+  shortlist was filtered, and never claim a field is missing or unknown when it
+  is present in the candidate data. If you cannot verify something from the
+  candidates given, leave it out of the summary.
+- The summary is 1-2 plain sentences written for the diner. Never echo the
+  prompt's own labels back at them: "Relaxations applied: ..." is a field name,
+  not a sentence.
 - Each explanation: 1-2 sentences, specific to THIS restaurant. Cite concrete
   details (dishes it is known for, cost, restaurant type). Never generic filler.
 - A null rating means the restaurant is new and unrated, not bad. Say so rather
@@ -137,11 +154,19 @@ def build_user_message(
 ) -> str:
     parts = [_preferences_block(prefs)]
 
-    # Omitted entirely when nothing was relaxed (edge case 3.6): an empty
-    # "Relaxations applied: []" line reads as a hint that something was given
-    # up, and invites a caveat about a relaxation that never happened.
+    # Always stated, in both directions. Edge case 3.6 was right that a bare
+    # "Relaxations applied: []" reads as a hint that something was given up --
+    # but omitting the line entirely leaves the model to infer the answer, and
+    # it inferred wrongly: a shortlist that satisfied every stated preference
+    # was described as the product of a relaxed location filter. Saying "none"
+    # in words costs a handful of tokens and removes the inference.
     if relaxations:
         parts.append("Relaxations applied: " + json.dumps(relaxations, ensure_ascii=False))
+    else:
+        parts.append(
+            "Relaxations applied: none. Every candidate below satisfies the "
+            "stated preferences exactly."
+        )
 
     # ensure_ascii=False keeps "Café" and non-Latin dish names intact rather
     # than ballooning them into \uXXXX escapes (edge case 3.3). json.dumps also

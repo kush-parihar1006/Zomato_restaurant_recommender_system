@@ -59,6 +59,8 @@ def test_system_prompt_states_every_rule_from_the_architecture(shortlist):
         "not by rating alone",
         "votes` as confidence",
         "say so plainly",
+        "shortlist was filtered",
+        "stated explicitly above the candidate",
         "specific to THIS restaurant",
         "valid JSON only",
     ):
@@ -81,6 +83,18 @@ def test_serializer_emits_exactly_the_intended_fields(shortlist):
     """Regression guard against field leakage -- every extra field costs tokens."""
     for record in serialize_candidates(shortlist):
         assert tuple(record) == CANDIDATE_FIELDS
+
+
+def test_location_reaches_the_prompt(shortlist):
+    """The model cannot report on a location constraint it cannot see.
+
+    Regression for a summary that called an all-Indiranagar shortlist proof the
+    location filter had been relaxed, because no candidate carried a location.
+    """
+    content = user_content(build_messages(shortlist, UserPreferences()))
+    assert '"location"' in content
+    for location in shortlist["location"]:
+        assert location in content
 
 
 def test_address_and_service_types_never_reach_the_prompt(shortlist):
@@ -166,10 +180,19 @@ def test_whole_rupee_costs_drop_the_decimal(df):
 # ---------------------------------------------------------------------------
 
 
-def test_relaxation_block_is_omitted_when_nothing_was_relaxed(shortlist):
-    """Edge case 3.6: an empty block invites a caveat about nothing."""
+def test_no_relaxations_is_stated_in_words_not_by_omission(shortlist):
+    """Silence let the model infer a relaxation that never happened.
+
+    Edge case 3.6 was right that a bare "Relaxations applied: []" reads as a
+    hint that something was given up, but omitting the line entirely left the
+    answer to inference -- and a shortlist matching every stated preference was
+    summarised as the product of a relaxed location filter.
+    """
     content = build_user_message(shortlist, UserPreferences(), [])
-    assert "Relaxations applied" not in content
+    assert "Relaxations applied: none" in content
+    assert "satisfies the stated preferences exactly" in content
+    # The thing edge case 3.6 actually warned about must still not appear.
+    assert "Relaxations applied: []" not in content
 
 
 def test_relaxation_notes_appear_verbatim_when_present(shortlist):
