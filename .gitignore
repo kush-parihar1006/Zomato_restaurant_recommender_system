@@ -11,3 +11,8 @@ data/raw/
 
 .venv/
 venv/
+
+# Packaging build detritus
+*.egg-info/
+build/
+dist/
