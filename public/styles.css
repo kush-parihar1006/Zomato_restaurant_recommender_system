@@ -46,9 +46,10 @@
    #000 reads clinical next to a palette built on blush and apricot, so the text
    keeps a cream cast and the neutrals are biased the same way.
 
-   The page, the form controls and the extras chips are all true black, told
-   apart by a warm outline rather than by a lift in lightness. Cards lift by a
-   hair so a result still reads as a card.
+   The page, the form controls and the extras chips share one charcoal, so the
+   controls carry the page's tone and are set off by the darker panel they sit
+   in plus a warm outline, rather than by a lift in lightness. The panel and the
+   result cards are darker than the page: they read as wells cut into it.
 
    Defined once and applied from two places below: the system preference, and
    the explicit choice the toggle writes. */
@@ -56,11 +57,11 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --surface: #000000;
+    --surface: #212222;
     --ink: #F4EBDF;
     --card: #0D0C0B;
     --panel: #0A0908;
-    --control: #000000;
+    --control: #212222;
     --control-edge: #332C26;
     --subtle: #17150F;
     --muted: #BCAE9F;
@@ -76,11 +77,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --surface: #000000;
+  --surface: #212222;
   --ink: #F4EBDF;
   --card: #0D0C0B;
   --panel: #0A0908;
-  --control: #000000;
+  --control: #212222;
   --control-edge: #332C26;
   --subtle: #17150F;
   --muted: #BCAE9F;
