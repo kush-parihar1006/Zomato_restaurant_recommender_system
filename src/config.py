@@ -7,7 +7,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Duplicated as module constants so ingestion can run without an API key,
 # which Settings requires.
-DEFAULT_PARQUET_PATH = Path("data/processed/restaurants.parquet")
+#
+# Anchored to the repository root rather than left relative. A relative path is
+# resolved against the process working directory, which is the repo root only
+# by convention: a serverless invocation, a test run from a subdirectory or a
+# systemd unit can all start elsewhere, and the failure is a confusing
+# "run scripts/ingest.py" on a dataset that is sitting right there.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PARQUET_PATH = PROJECT_ROOT / "data" / "processed" / "restaurants.parquet"
 DEFAULT_BUDGET_QUANTILES = (0.33, 0.66)
 
 DATASET_ID = "ManikaSaini/zomato-restaurant-recommendation"

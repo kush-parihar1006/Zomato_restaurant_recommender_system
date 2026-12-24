@@ -34,7 +34,13 @@ def test_defaults_match_architecture(monkeypatch):
     assert settings.vote_prior == 100
     assert settings.budget_quantiles == (0.33, 0.66)
     assert settings.fuzzy_threshold == 85
-    assert settings.parquet_path.as_posix() == "data/processed/restaurants.parquet"
+    # Absolute, and anchored to the repo root: see the comment on
+    # DEFAULT_PARQUET_PATH. Asserted as a suffix so the check does not depend on
+    # where the checkout lives.
+    assert settings.parquet_path.is_absolute()
+    assert settings.parquet_path.as_posix().endswith(
+        "data/processed/restaurants.parquet"
+    )
 
 
 def test_vote_prior_must_be_positive(monkeypatch):

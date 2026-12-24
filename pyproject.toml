@@ -1,3 +1,17 @@
+# Vercel builds this project with its FastAPI framework preset, which it selects
+# from the `fastapi` dependency in requirements.txt. In that mode one ASGI app
+# handles every request and files under api/ are NOT published as individual
+# functions -- so Vercel has to be told which app to load.
+#
+# Left undeclared, it searches for app.py / index.py / main.py / server.py /
+# wsgi.py / asgi.py at the repository root or directly inside src/ or app/.
+# This repo has none of those: the app lives at api/index.py, and src/ui/app.py
+# is a Streamlit script nested one level too deep to match. The search found no
+# entrypoint, so every route -- including FastAPI's own /api/docs and
+# /openapi.json -- answered FUNCTION_INVOCATION_FAILED.
+[tool.vercel]
+entrypoint = "api.index:app"
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

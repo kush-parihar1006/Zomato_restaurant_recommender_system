@@ -25,7 +25,11 @@ from fastapi import APIRouter, FastAPI, HTTPException  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
-from src.config import DEFAULT_FUZZY_THRESHOLD, try_get_settings  # noqa: E402
+from src.config import (  # noqa: E402
+    DEFAULT_FUZZY_THRESHOLD,
+    DEFAULT_PARQUET_PATH,
+    try_get_settings,
+)
 from src.data.loader import get_budget_cuts, get_restaurants  # noqa: E402
 from src.engine.filtering import location_vocabulary, resolve_location  # noqa: E402
 from src.engine.llm import ModelNotFoundError  # noqa: E402
@@ -94,6 +98,22 @@ class Options(BaseModel):
     neighbourhood_count: int
 
 
+class Health(BaseModel):
+    """Enough to tell a broken deployment apart from a broken request.
+
+    Reports configuration *presence*, never configuration values: whether a
+    Groq key is set is a deployment fact, the key itself is a secret.
+    """
+
+    ok: bool
+    python: str
+    dataset_present: bool
+    dataset_path: str
+    restaurant_count: int | None = None
+    model_configured: bool
+    detail: str | None = None
+
+
 class ScopeNotice(BaseModel):
     query: str
     message: str
@@ -119,9 +139,49 @@ class RecommendPayload(BaseModel):
 router = APIRouter()
 
 
+@router.get("/health", response_model=Health)
+def health() -> Health:
+    """Liveness plus the two things that actually break this deployment.
+
+    Deliberately never raises: a probe that 500s alongside everything else
+    tells you nothing. A missing dataset or a cold-start import failure is
+    reported as a readable payload instead.
+    """
+    try:
+        df, _ = dataset()
+    except Exception as exc:  # noqa: BLE001 - a probe reports, it does not fail
+        log.exception("Health probe could not load the dataset")
+        return Health(
+            ok=False,
+            python=sys.version.split()[0],
+            dataset_present=DEFAULT_PARQUET_PATH.exists(),
+            dataset_path=str(DEFAULT_PARQUET_PATH),
+            model_configured=try_get_settings() is not None,
+            detail=f"{type(exc).__name__}: {exc}",
+        )
+    return Health(
+        ok=True,
+        python=sys.version.split()[0],
+        dataset_present=True,
+        dataset_path=str(DEFAULT_PARQUET_PATH),
+        restaurant_count=len(df),
+        model_configured=try_get_settings() is not None,
+    )
+
+
 @router.get("/options", response_model=Options)
 def options() -> Options:
-    df, cuts = dataset()
+    try:
+        df, cuts = dataset()
+    except FileNotFoundError as exc:
+        # The dataset ships in the repo, so this means the build dropped it.
+        # Named explicitly: an unhandled raise here is a bare
+        # FUNCTION_INVOCATION_FAILED with nothing on the wire to act on.
+        log.error("Dataset artifact missing: %s", exc)
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001 - deliberate outer boundary
+        log.exception("Unhandled error while building form options")
+        raise HTTPException(status_code=500, detail=GENERIC_ERROR) from exc
     return Options(
         neighbourhoods=list(location_vocabulary(df)),
         cuisines=cuisine_vocabulary(df),
@@ -183,10 +243,11 @@ def recommend(prefs: UserPreferences) -> RecommendPayload:
 
 app = FastAPI(title="Bangalore Restaurant Recommender API", docs_url="/api/docs")
 
-# Mounted twice on purpose. Vercel's docs disagree on whether an ASGI app in
-# api/index.py receives paths with the /api prefix intact or stripped by the
-# mount, and guessing wrong is a 404 in production that does not reproduce
-# locally. Registering both spellings costs nothing and removes the question.
+# Mounted twice on purpose. Under Vercel's FastAPI preset this app handles every
+# request with the path intact, so /api/options is what arrives; under a plain
+# api/ function mount the prefix can be stripped instead. Guessing wrong is a
+# 404 in production that does not reproduce locally, and registering both
+# spellings costs nothing and removes the question.
 app.include_router(router, prefix="/api", tags=["api"])
 app.include_router(router, tags=["api (unprefixed mount)"])
 
