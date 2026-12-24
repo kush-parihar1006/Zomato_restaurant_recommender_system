@@ -1,16 +1,46 @@
-# Vercel builds this project with its FastAPI framework preset, which it selects
-# from the `fastapi` dependency in requirements.txt. In that mode one ASGI app
-# handles every request and files under api/ are NOT published as individual
-# functions -- so Vercel has to be told which app to load.
+# Vercel reads dependencies from pyproject.toml, requirements.txt or Pipfile.
+# When a pyproject.toml is present it is the authoritative one, so a file that
+# declared no [project] table -- as this one did, carrying only pytest settings
+# -- resolves to an empty dependency set. The build still succeeds and the
+# static assets still deploy; it is the function that dies, because nothing it
+# imports was ever installed, and the platform reports that as a bare
+# FUNCTION_INVOCATION_FAILED on every route.
 #
-# Left undeclared, it searches for app.py / index.py / main.py / server.py /
-# wsgi.py / asgi.py at the repository root or directly inside src/ or app/.
-# This repo has none of those: the app lives at api/index.py, and src/ui/app.py
-# is a Streamlit script nested one level too deep to match. The search found no
-# entrypoint, so every route -- including FastAPI's own /api/docs and
-# /openapi.json -- answered FUNCTION_INVOCATION_FAILED.
+# So the runtime dependencies are declared here, and requirements.txt is kept
+# in step for `pip install -r`. Local-only tooling stays in requirements-dev.txt.
+[project]
+name = "restaurant-recommender"
+version = "0.1.0"
+description = "AI-powered Bangalore restaurant recommender"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.118",
+    "groq>=1.0,<2",
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.0",
+    "rapidfuzz>=3.6,<5",
+]
+
+# The app lives at api/index.py. Declared explicitly so the FastAPI preset does
+# not have to find it: its search covers app.py / index.py / main.py /
+# server.py / wsgi.py / asgi.py at the root or directly inside src/ or app/,
+# and api/ is on none of those paths. main.py re-exports the same app as a
+# fallback for whichever mechanism the platform honours.
 [tool.vercel]
 entrypoint = "api.index:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# This is an application, not a library: there is no importable top-level
+# module to ship. Declared empty so a `pip install .` cannot fail on package
+# auto-discovery finding api/, src/, tests/ and scripts/ at once.
+[tool.setuptools]
+py-modules = []
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
